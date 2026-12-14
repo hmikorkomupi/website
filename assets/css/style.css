@@ -1,0 +1,344 @@
+/* =========================================================
+   HMI Korkom UPI 2026–2027 — Rekonstruksi Marwah HMI UPI
+   Palet diambil dari postingan resmi kabinet
+   ========================================================= */
+:root {
+  --ink: #141d19;          /* hijau-hitam panel poster */
+  --deep: #1b2c25;
+  --forest: #1f4a3a;       /* latar hijau poster */
+  --teal: #2c6e58;         /* judul teal poster */
+  --green: #0a8a46;        /* hijau logo */
+  --mint: #e8f2ed;
+  --paper: #f6f8f7;
+  --white: #ffffff;
+  --muted: #5d6f67;
+  --line: rgba(20, 29, 25, .1);
+
+  --f-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --f-body: "Open Sans", system-ui, sans-serif;
+  --f-serif: "Cormorant Garamond", Georgia, serif;
+  --f-script: "Great Vibes", cursive;
+
+  --radius: 18px;
+  --shadow: 0 18px 40px -18px rgba(20, 29, 25, .35);
+  --nav-h: 76px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+body { font-family: var(--f-body); color: var(--ink); background: var(--white); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+/* ---------- Buttons & badges ---------- */
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: .92rem; letter-spacing: .02em; transition: transform .2s, background .2s, color .2s, box-shadow .2s; }
+.btn--primary { background: var(--green); color: var(--white); box-shadow: 0 10px 24px -10px rgba(10, 138, 70, .8); }
+.btn--primary:hover { background: #0b9e50; transform: translateY(-2px); }
+.btn--ghost { border: 1.5px solid rgba(255,255,255,.6); color: var(--white); }
+.btn--ghost:hover { background: var(--white); color: var(--ink); }
+.btn[aria-disabled="true"] { opacity: .75; cursor: not-allowed; }
+
+.badge { display: inline-block; padding: .3rem .8rem; font-family: var(--f-display); font-size: 1rem; letter-spacing: .08em; border-radius: 4px; }
+.badge--outline { border: 1.5px solid rgba(255,255,255,.75); color: var(--white); }
+.badge--solid { background: var(--teal); color: var(--white); }
+
+/* ---------- Tagline "Rekonstruksi Marwah HMI UPI" ---------- */
+.tagline { display: inline-grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: center; column-gap: .9rem; line-height: 1; color: var(--white); }
+.tagline__rek { font-family: var(--f-serif); font-weight: 500; font-size: 1.6rem; grid-column: 1; grid-row: 1; }
+.tagline__marwah { font-family: var(--f-script); font-size: 2.4rem; grid-column: 1; grid-row: 2; margin-top: -.35rem; padding-left: .3rem; }
+.tagline__hmi { font-weight: 800; font-size: 1.35rem; line-height: 1.05; grid-column: 2; grid-row: 1 / 3; }
+.tagline--hero { margin: 1.4rem 0 1rem; }
+.tagline--dark { color: var(--forest); margin-top: 1.4rem; }
+
+/* ---------- Navbar ---------- */
+.nav { position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 50; transition: background .3s, box-shadow .3s; }
+.nav.is-scrolled { background: rgba(20, 29, 25, .94); backdrop-filter: blur(10px); box-shadow: 0 6px 24px -12px rgba(0,0,0,.5); }
+.nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav__brand { display: flex; align-items: center; gap: .6rem; color: var(--white); }
+.nav__logo-hmi { height: 46px; width: auto; }
+.nav__logo-korkom { height: 40px; width: 40px; }
+.nav__title { font-family: var(--f-display); font-size: 1.55rem; letter-spacing: .04em; line-height: 1; }
+.nav__title strong { font-weight: 400; color: #7fd3a6; }
+.nav__menu { display: flex; align-items: center; gap: .3rem; }
+.nav__menu a { color: rgba(255,255,255,.86); font-size: .88rem; font-weight: 600; padding: .5rem .8rem; border-radius: 999px; transition: background .2s, color .2s; }
+.nav__menu a:hover, .nav__menu a.is-active { color: var(--white); background: rgba(255,255,255,.12); }
+.nav__menu .nav__cta { background: var(--green); color: var(--white); margin-left: .4rem; }
+.nav__menu .nav__cta:hover { background: #0b9e50; }
+.nav__toggle { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; flex-direction: column; justify-content: center; gap: 6px; padding: 0 9px; }
+.nav__toggle span { display: block; height: 2px; background: var(--white); border-radius: 2px; transition: transform .3s, opacity .3s; }
+.nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; color: var(--white); overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; background-size: cover; background-position: center 35%; transform: scale(1.06); animation: heroZoom 18s ease-out forwards; }
+.hero__overlay { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(20,29,25,.96) 0%, rgba(20,29,25,.85) 38%, rgba(31,74,58,.55) 70%, rgba(31,74,58,.35) 100%),
+  linear-gradient(0deg, rgba(20,29,25,.9) 0%, rgba(20,29,25,0) 35%); }
+.hero__content { position: relative; padding: calc(var(--nav-h) + 3rem) 0 7rem; }
+.hero__text { max-width: 680px; }
+.hero__badges { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.hero__eyebrow { font-family: var(--f-display); font-size: 1.6rem; letter-spacing: .12em; color: #7fd3a6; }
+.hero__cabang { display: table; margin-top: .7rem; padding: .1rem .8rem; border-left: 3px solid var(--green); font-family: var(--f-display); font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: .12em; line-height: 1.1; color: var(--white); }
+.hero__title { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.8rem, 6.4vw, 5.4rem); line-height: .95; letter-spacing: .01em; }
+.hero__title span { color: #5fbf93; display: block; font-size: .72em; margin-top: .3rem; }
+.hero__lead { font-size: 1.05rem; color: rgba(255,255,255,.85); max-width: 560px; }
+.hero__actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2rem; }
+.hero__motto { position: absolute; bottom: 0; left: 0; right: 0; border-top: 1px solid rgba(255,255,255,.14); background: rgba(20,29,25,.55); backdrop-filter: blur(6px); }
+.hero__motto .container { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem 0; font-family: var(--f-display); font-size: 1.3rem; letter-spacing: .12em; }
+.hero__motto .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+@keyframes heroZoom { to { transform: scale(1); } }
+
+/* ---------- Stats ---------- */
+.stats { background: var(--forest); color: var(--white); }
+.stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { text-align: center; padding: 2.2rem 1rem; border-right: 1px solid rgba(255,255,255,.12); }
+.stat:last-child { border-right: 0; }
+.stat strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1; }
+.stat span { display: block; margin-top: .4rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.75); font-weight: 600; }
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(4.5rem, 9vw, 7rem) 0; }
+.section--dark { background: var(--ink); color: var(--white); }
+.section--soft { background: var(--paper); }
+.section__head { text-align: center; max-width: 720px; margin: 0 auto 3rem; }
+.section__kicker { font-family: var(--f-display); font-size: 1.15rem; letter-spacing: .18em; color: var(--green); margin-bottom: .3rem; }
+.section--dark .section__kicker { color: #5fbf93; }
+.section__title { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: .01em; }
+.section__title span { color: var(--teal); }
+.section__desc { color: var(--muted); margin-top: .8rem; }
+
+.placeholder { border: 1.5px dashed rgba(44,110,88,.45); background: rgba(44,110,88,.06); color: var(--teal); padding: 1rem 1.2rem; border-radius: 12px; font-size: .92rem; font-style: italic; }
+.section--dark .placeholder { color: #9fd9bd; border-color: rgba(159,217,189,.35); background: rgba(159,217,189,.06); }
+.placeholder-inline { color: var(--teal); font-style: italic; }
+.section--dark .placeholder-inline { color: #9fd9bd; }
+
+/* ---------- Sambutan ---------- */
+.sambutan { background:
+  radial-gradient(circle at 0% 0%, var(--mint) 0, transparent 45%),
+  var(--white); }
+.sambutan__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.sambutan__photo { position: relative; }
+.sambutan__frame { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background:
+  radial-gradient(120% 80% at 50% 10%, #2f7a60 0%, var(--forest) 45%, var(--ink) 100%); box-shadow: var(--shadow); }
+.sambutan__frame::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 22px); }
+.sambutan__watermark { position: absolute; width: 85%; left: 50%; top: 6%; transform: translateX(-50%); opacity: .12; filter: grayscale(1) brightness(2.2); }
+.sambutan__img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 92%; width: auto; max-width: none; filter: drop-shadow(0 20px 30px rgba(0,0,0,.45)); }
+.sambutan__name { position: relative; margin: -2.6rem 1.2rem 0; background: var(--white); border-radius: 16px; padding: 1rem 1.3rem; box-shadow: var(--shadow); border-left: 5px solid var(--green); }
+.sambutan__name strong { display: block; font-size: 1.1rem; }
+.sambutan__name span { display: block; font-size: .88rem; color: var(--forest); font-weight: 600; }
+.sambutan__name small { color: var(--muted); }
+.sambutan__text .section__title { margin-bottom: 1.4rem; }
+.sambutan__text p { margin-bottom: 1rem; color: #33423b; }
+.sambutan__text .salam { color: var(--forest); font-weight: 600; }
+.sambutan__text blockquote { margin: 1.4rem 0; padding: 1.3rem 1.5rem; background: var(--forest); color: var(--white); border-radius: 16px; font-size: 1.08rem; line-height: 1.65; position: relative; }
+.sambutan__text blockquote::before { content: "\201C"; position: absolute; top: -1.6rem; left: 1rem; font-family: var(--f-serif); font-size: 5rem; color: var(--green); line-height: 1; }
+
+/* ---------- Tentang ---------- */
+.tentang__grid { display: grid; grid-template-columns: 220px 1fr; gap: 3.5rem; align-items: start; }
+.tentang__logo { display: flex; justify-content: center; padding: 1rem; }
+.tentang__logo img { width: 150px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
+.tentang__body h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.8rem; letter-spacing: .03em; color: #7fd3a6; margin: 0 0 .6rem; }
+.tentang__body h3:not(:first-child) { margin-top: 2rem; }
+.tentang__body p { color: rgba(255,255,255,.82); margin-bottom: 1rem; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 3.5rem; }
+.pillar { background: linear-gradient(160deg, var(--deep), #16231e); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 1.8rem; transition: transform .25s, border-color .25s; }
+.pillar:hover { transform: translateY(-4px); border-color: rgba(95,191,147,.4); }
+.pillar__num { font-family: var(--f-display); font-size: 2.6rem; color: var(--green); line-height: 1; }
+.pillar h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.7rem; margin: .4rem 0 .6rem; letter-spacing: .02em; }
+.pillar p { color: rgba(255,255,255,.8); font-size: .95rem; }
+.pillar small { display: block; margin-top: .8rem; color: #5fbf93; font-weight: 600; font-size: .8rem; letter-spacing: .04em; }
+.pillar__list { list-style: none; margin: .9rem 0 0; padding: 0; counter-reset: bab; }
+.pillar__list li { counter-increment: bab; position: relative; padding: .35rem 0 .35rem 3.1rem; font-size: .88rem; color: rgba(255,255,255,.85); border-top: 1px solid rgba(255,255,255,.07); }
+.pillar__list li::before { content: "Bab " counter(bab, upper-roman); position: absolute; left: 0; top: .42rem; font-size: .66rem; font-weight: 700; letter-spacing: .04em; color: #5fbf93; white-space: nowrap; }
+.pillar__identity { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: .9rem 0 0; }
+.pillar__identity dt, .pillar__identity dd { padding: .55rem 0; border-top: 1px solid rgba(255,255,255,.08); margin: 0; }
+.pillar__identity dt { font-family: var(--f-display); font-size: 1.15rem; letter-spacing: .05em; color: #7fd3a6; padding-right: 1.2rem; }
+.pillar__identity dd { color: rgba(255,255,255,.88); font-weight: 600; }
+.insan-cita { margin-top: 3rem; padding: 2.2rem; border-radius: var(--radius); background: linear-gradient(135deg, rgba(10,138,70,.18), rgba(31,74,58,.35)); border: 1px solid rgba(95,191,147,.22); }
+.insan-cita__head h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.9rem; letter-spacing: .03em; color: #fff; margin: 0 0 .3rem; }
+.insan-cita__head p { color: rgba(255,255,255,.78); margin: 0 0 1.5rem; max-width: 62ch; }
+.insan-cita__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; counter-reset: ic; }
+.insan-cita__list li { counter-increment: ic; background: rgba(20,29,25,.55); border-radius: 14px; padding: 1.1rem 1rem 1.2rem; border-top: 3px solid var(--green); }
+.insan-cita__list li::before { content: counter(ic, decimal-leading-zero); display: block; font-family: var(--f-display); font-size: 1.6rem; color: var(--green); line-height: 1; margin-bottom: .4rem; }
+.insan-cita__list strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.25rem; letter-spacing: .03em; color: #fff; margin-bottom: .35rem; }
+.insan-cita__list span { font-size: .86rem; color: rgba(255,255,255,.78); line-height: 1.5; }
+.insan-cita__source { margin: 1.4rem 0 0; font-size: .8rem; color: #5fbf93; font-weight: 600; letter-spacing: .02em; }
+@media (max-width: 1024px) { .insan-cita__list { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .insan-cita { padding: 1.4rem; } .insan-cita__list { grid-template-columns: 1fr; } }
+
+/* ---------- Pengurus ---------- */
+.group-title { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; letter-spacing: .06em; color: var(--forest); text-align: center; margin: 2.5rem 0 1.4rem; }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 290px)); justify-content: center; gap: 1.5rem; }
+.person { text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.2rem 1.5rem; transition: transform .25s, box-shadow .25s; }
+.person:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.person__photo { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 90% at 50% 15%, var(--teal), var(--forest) 55%, var(--ink)); display: flex; align-items: flex-end; justify-content: center; margin-bottom: 1rem; }
+.person__photo img { width: 88%; height: auto; }
+.person__photo--soon { align-items: center; position: relative; }
+.person__photo--soon span { font-family: var(--f-display); font-size: 4.2rem; letter-spacing: .06em; color: rgba(255,255,255,.88); }
+.person__photo--soon::after { content: "Foto menyusul"; position: absolute; bottom: .9rem; font-size: .75rem; font-style: italic; color: rgba(255,255,255,.6); }
+.person--empty .person__photo { background: var(--mint); border: 1.5px dashed rgba(44,110,88,.45); }
+.person--empty .person__photo::after { content: "Foto"; align-self: center; color: var(--teal); font-style: italic; font-size: .9rem; }
+.person h4 { font-size: 1.02rem; }
+.person p { color: var(--green); font-weight: 700; font-size: .88rem; }
+.person small { color: var(--muted); }
+.person--empty h4 { color: var(--muted); font-style: italic; font-weight: 600; }
+.bidang-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-bottom: 1.5rem; }
+.bidang-tags span { padding: .55rem 1.2rem; background: var(--mint); color: var(--forest); border-radius: 999px; font-weight: 700; font-size: .9rem; }
+
+/* ---------- Komisariat ---------- */
+.kom-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.kom { position: relative; background: var(--white); border-radius: var(--radius); padding: 1.6rem 1.4rem; border: 1px solid var(--line); overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.kom::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--ink) 50%, var(--green) 50%); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.kom:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.kom:hover::after { transform: scaleX(1); }
+.kom__no { font-family: var(--f-display); font-size: 2.4rem; color: rgba(44,110,88,.25); line-height: 1; }
+.kom h3 { font-size: 1.05rem; margin: .4rem 0 .3rem; line-height: 1.3; }
+.kom p { color: var(--muted); font-size: .88rem; }
+.kom p em { color: var(--teal); }
+.kom__photo { position: absolute; top: 1rem; right: 1rem; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: radial-gradient(120% 90% at 50% 15%, var(--teal), var(--forest) 60%, var(--ink)); border: 3px solid var(--white); box-shadow: 0 6px 16px -6px rgba(20,29,25,.5); }
+.kom__photo img { width: 150%; max-width: none; margin-left: -25%; margin-top: 4%; }
+.kom p strong { color: var(--forest); }
+.kom--logo { background: var(--forest); color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; }
+.kom--logo img { width: 74px; }
+.kom--logo p { color: var(--white); font-family: var(--f-display); font-size: 1.3rem; letter-spacing: .06em; }
+
+/* ---------- Program kerja ---------- */
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
+.tab { font: inherit; font-weight: 700; font-size: .9rem; padding: .65rem 1.3rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--forest); cursor: pointer; transition: all .2s; }
+.tab:hover { border-color: var(--teal); }
+.tab.is-active { background: var(--forest); color: var(--white); border-color: var(--forest); }
+.tab-panel { display: none; }
+.tab-panel.is-active { display: block; animation: fadeUp .4s ease; }
+.proker-card { margin-bottom: 1.6rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; background: var(--paper); border-radius: 24px; padding: 1.4rem; align-items: center; }
+.proker-card__gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: .6rem; aspect-ratio: 16 / 11; }
+.proker-card__gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.proker-card__gallery img:first-child { grid-row: 1 / 3; }
+.proker-card__body { padding: .5rem 1rem .5rem 0; }
+.proker-card__body h3 { font-family: var(--f-display); font-weight: 400; font-size: 2rem; line-height: 1.05; margin: .7rem 0 .5rem; color: var(--forest); }
+.proker-card__body .meta { font-weight: 700; color: var(--teal); font-size: .9rem; margin-bottom: .8rem; }
+.proker-card__body p { color: #33423b; }
+.proker-block { background: var(--paper); border-radius: 24px; padding: 1.8rem; margin-bottom: 1.6rem; }
+.proker-block__head { max-width: 760px; margin-bottom: 1.3rem; }
+.proker-block__head h3 { font-family: var(--f-display); font-weight: 400; font-size: 2rem; line-height: 1.05; margin: .6rem 0 .3rem; color: var(--forest); }
+.proker-block__head p { color: #33423b; }
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem; }
+.doc { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: var(--mint); }
+.doc img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.doc:hover img { transform: scale(1.05); }
+.doc figcaption { position: absolute; inset: auto 0 0 0; padding: 1.6rem .8rem .6rem; font-size: .78rem; font-weight: 700; color: var(--white); line-height: 1.35; background: linear-gradient(0deg, rgba(20,29,25,.9), transparent); }
+.proker-card__gallery img { cursor: zoom-in; }
+.poster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.doc--poster { aspect-ratio: 4 / 5; box-shadow: var(--shadow); }
+.doc-grid--katalog { grid-template-columns: repeat(4, 1fr); }
+.proker-block__cta { margin-top: 1.2rem; font-weight: 600; color: var(--forest); }
+.proker-block__cta a { color: var(--green); border-bottom: 1px solid currentColor; }
+@media (max-width: 860px) { .doc-grid--katalog { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .poster-grid { grid-template-columns: 1fr; } }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(10,15,13,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3.5rem 1rem 1.5rem; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.lightbox.is-open { opacity: 1; pointer-events: auto; }
+.lightbox img { max-width: min(1100px, 100%); max-height: calc(100vh - 9rem); border-radius: 12px; object-fit: contain; }
+.lightbox p { color: var(--white); margin-top: .9rem; font-weight: 600; text-align: center; }
+.lightbox button { position: absolute; background: rgba(255,255,255,.12); border: 0; color: var(--white); width: 48px; height: 48px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; transition: background .2s; }
+.lightbox button:hover { background: var(--green); }
+.lightbox__close { top: 1rem; right: 1rem; }
+.lightbox__prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+.status { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .75rem; border-radius: 999px; }
+.status--done { background: rgba(10,138,70,.12); color: var(--green); }
+
+/* ---------- Agenda & berita ---------- */
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.news { background: var(--deep); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,.07); transition: transform .25s; }
+.news:hover { transform: translateY(-5px); }
+.news__img { position: relative; aspect-ratio: 16 / 10; background-size: cover; background-position: center; background-color: #22382f; }
+.news--empty .news__img { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 18px); }
+.news__date { position: absolute; left: 1rem; top: 1rem; background: var(--green); color: var(--white); border-radius: 12px; padding: .45rem .8rem; text-align: center; line-height: 1; }
+.news__date strong { display: block; font-family: var(--f-display); font-size: 1.8rem; font-weight: 400; }
+.news__date span { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.news__body { padding: 1.3rem 1.4rem 1.6rem; }
+.news__cat { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5fbf93; }
+.news__body h3 { font-size: 1.1rem; line-height: 1.35; margin: .35rem 0 .5rem; }
+.news__body p { color: rgba(255,255,255,.75); font-size: .92rem; }
+
+/* ---------- Kontak ---------- */
+.kontak__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.kontak__grid > div > p { color: var(--muted); margin-top: 1rem; }
+.contact-list { list-style: none; margin-top: 1.8rem; display: grid; gap: 1rem; }
+.contact-list li { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; }
+.contact-list .ico { width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: var(--mint); border-radius: 12px; font-size: 1.2rem; }
+.contact-list a { color: var(--forest); font-weight: 600; border-bottom: 1px solid rgba(44,110,88,.3); transition: color .2s, border-color .2s; }
+.contact-list a:hover { color: var(--green); border-color: var(--green); }
+.footer__contact { margin-top: .9rem; font-size: .9rem; }
+.footer__contact a:hover { color: #7fd3a6; }
+.join { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--forest), var(--ink)); color: var(--white); border-radius: 26px; padding: 2.6rem; box-shadow: var(--shadow); }
+.join img { position: absolute; right: -60px; bottom: -60px; width: 260px; opacity: .14; }
+.join h3 { font-family: var(--f-display); font-weight: 400; font-size: 2.4rem; line-height: 1; margin-bottom: .6rem; }
+.join p { color: rgba(255,255,255,.8); margin-bottom: 1.6rem; max-width: 360px; }
+
+/* ---------- Footer ---------- */
+.footer { background: #0f1613; color: rgba(255,255,255,.75); padding-top: 3.5rem; }
+.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; }
+.footer__logos { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.footer__hmi { height: 62px; width: auto; }
+.footer__korkom { height: 54px; width: 54px; }
+.footer__brand strong { color: var(--white); }
+.footer__links { display: flex; flex-direction: column; gap: .4rem; }
+.footer h4 { color: var(--white); font-family: var(--f-display); font-weight: 400; font-size: 1.4rem; letter-spacing: .06em; margin-bottom: .4rem; }
+.footer__links a:hover { color: #7fd3a6; }
+.footer__motto p { margin-top: 1rem; }
+.footer__motto p strong { color: var(--white); }
+.footer__bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 1.2rem 0; font-size: .82rem; text-align: center; }
+
+.to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; box-shadow: 0 10px 24px -8px rgba(10,138,70,.8); opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .3s; z-index: 40; }
+.to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+
+/* ---------- Reveal animation ---------- */
+/* Konten hanya disembunyikan jika JavaScript berjalan, agar tetap tampil bila JS gagal */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero__bg { animation: none; transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .nav__toggle { display: flex; }
+  .nav__menu { position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: .2rem; padding: 1rem 20px 1.5rem; background: rgba(20,29,25,.98); transform: translateY(-120%); transition: transform .35s ease; z-index: -1; }
+  .nav__menu.is-open { transform: none; }
+  .nav__menu a { padding: .8rem 1rem; border-radius: 10px; }
+  .nav__menu .nav__cta { margin: .4rem 0 0; text-align: center; }
+  .kom-grid { grid-template-columns: repeat(2, 1fr); }
+  .proker-card { grid-template-columns: 1fr; }
+  .proker-card__body { padding: 0 .5rem .5rem; }
+}
+@media (max-width: 860px) {
+  .sambutan__grid, .tentang__grid, .kontak__grid { grid-template-columns: 1fr; }
+  .sambutan__photo { max-width: 420px; margin-inline: auto; width: 100%; }
+  .tentang__logo img { width: 110px; }
+  .pillars, .news-grid { grid-template-columns: 1fr; }
+  .stats__grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.12); }
+  .footer__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  :root { --nav-h: 66px; }
+  .nav__logo-hmi { height: 38px; }
+  .nav__logo-korkom { height: 32px; width: 32px; }
+  .nav__title { font-size: 1.3rem; }
+  .hero__motto .container { font-size: .85rem; gap: .5rem; letter-spacing: .06em; }  .tagline__rek { font-size: 1.3rem; }
+  .tagline__marwah { font-size: 2rem; }
+  .tagline__hmi { font-size: 1.15rem; }
+  .kom-grid { grid-template-columns: 1fr; }
+  .person--lead { order: -1; } /* di HP, Ketua Umum tampil paling atas */
+  .join { padding: 2rem 1.5rem; }
+}
